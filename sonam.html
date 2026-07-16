@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ Will You Be My Girlfriend?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b,#b31217);
+}
+
+.card{
+    width:90%;
+    max-width:360px;
+    padding:30px 20px;
+    border-radius:25px;
+    text-align:center;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+button{
+    width:120px;
+    height:55px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+}
+
+#yes{
+    background:#00c853;
+}
+
+#no{
+    background:#ff1744;
+    position:fixed;
+    transition:.2s;
+}
+
+.success{
+    text-align:center;
+    color:white;
+}
+
+.success h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>❤️ Will You Be My Girlfriend sonam ? ❤️</h1>
+    <p>You make every day brighter.</p>
+
+    <div class="buttons">
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 💔</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+// Initial position
+let x = window.innerWidth * 0.65;
+let y = window.innerHeight * 0.62;
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+function moveButton(){
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const margin = 10;
+
+    x = Math.random() * (window.innerWidth - rect.width - margin * 2) + margin;
+
+    y = Math.random() * (window.innerHeight - rect.height - margin * 2) + margin;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Mobile touch
+noBtn.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+// Desktop mouse
+noBtn.addEventListener("mouseover",moveButton);
+
+// Yes button
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+<div class="success">
+<h1>❤️ Yay!! ❤️</h1>
+<p>You've made me the happiest person! 🥰</p>
+<h2>I promise to always make you smile. 💖</h2>
+</div>
+`;
+
+document.body.style.display="flex";
+document.body.style.justifyContent="center";
+document.body.style.alignItems="center";
+};
+</script>
+
+</body>
+</html>
